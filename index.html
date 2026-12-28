@@ -5,7 +5,8 @@
 <title>Adib Syed</title>
 <meta name="description" content="Adib Syed, chemistry teacher and software builder. Walk through a 3D study to see his projects.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Figtree:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* A study at night: deep blue room, one warm lamp. Figtree is plain and round, so the room does the talking. */
 :root{color-scheme:dark;--bg:#080d1a;--bg2:#1b2740;--ink:#eef2ff;--soft:#b4bfd6;--card:#121a2c;--warm:#ffc78a}
@@ -20,7 +21,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 main{position:fixed;inset:0;overflow:hidden;background:radial-gradient(60% 60% at 50% 52%,var(--bg2),transparent)}
 #gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 #gl{transition:opacity .9s}.wait #gl,.wait #dots{opacity:0;pointer-events:none}
-#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);transition:opacity .4s;pointer-events:none;opacity:0}.wait #load{opacity:1}
+#still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#still{transition:opacity .9s .5s}#app:not(.wait) #still{opacity:0}#app.flat #still{opacity:1}
+#load{position:absolute;z-index:3;left:50%;bottom:84px;transform:translateX(-50%);white-space:nowrap;color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(8,13,26,.8);transition:opacity .4s;pointer-events:none;opacity:0}.wait #load{opacity:1}.wait #cue{opacity:0}
 #tip{position:absolute;z-index:2;left:0;top:0;background:var(--card);color:var(--ink);font-weight:600;font-size:14px;padding:4px 10px;border-radius:7px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}#tip.on{opacity:1}
 #gl.hot{cursor:pointer}#gl.pen{cursor:crosshair}#gl.held{cursor:grabbing}
 header{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px clamp(16px,2.4vw,36px);pointer-events:none}
@@ -44,11 +46,11 @@ header p{color:var(--soft);max-width:44em;margin-top:4px}
 @media(min-width:761px){#list{width:max-content;left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 32px);bottom:14px;border-radius:12px;padding:4px}}
 /* A dot on each thing you can open */
 #dots button{position:absolute;z-index:2;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;transition:opacity .3s}
-#dots i{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.28)}
+#dots i{position:relative;width:11px;height:11px;border-radius:50%;background:#fff}#dots i::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:rgba(255,255,255,.3)}
 #dots span{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);color:var(--ink);font-weight:600;padding:6px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s}
 #dots .on span,#dots button:hover span,#dots button:focus-visible span{opacity:1}
 .open #dots button{opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){#dots i{animation:pip 2.4s ease-in-out infinite}@keyframes pip{50%{box-shadow:0 0 0 8px rgba(255,255,255,.1)}}}
+@media (prefers-reduced-motion:no-preference){#dots i::before{animation:pip 2.4s ease-in-out infinite}@keyframes pip{50%{transform:scale(1.35);opacity:.4}}}
 #card{position:absolute;z-index:4;right:clamp(16px,2.4vw,36px);top:50%;width:min(400px,36vw);max-height:calc(100% - 160px);overflow:auto;background:var(--card);border-radius:16px;padding:22px;transform:translate(24px,-50%);opacity:0;visibility:hidden;transition:opacity .3s,transform .45s,visibility 0s .45s,background .6s}
 .open #card{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:.35s,.35s,0s,0s}
 #card img{display:block;width:100%;height:auto;border-radius:9px;margin:2px 0 12px}
@@ -67,7 +69,7 @@ header p{color:var(--soft);max-width:44em;margin-top:4px}
 #card .act a,#card .act button{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--warm);text-decoration:underline;text-underline-offset:.22em}
 #card .act a:hover,#card .act button:hover{color:var(--ink)}
 @media(max-width:760px){
- #tools .big{display:none}#card .me{width:76px}
+ #tools .big{display:none}#tools button{padding:0 9px}h1{white-space:nowrap}header{gap:8px}#card .me{width:76px}
  header{padding-top:14px}h1{font-size:22px}header p{position:absolute;top:44px;left:16px;right:16px;font-size:15px;max-width:24em;margin:0}
  #card{left:12px;right:12px;width:auto;top:auto;bottom:66px;max-height:52%;padding:16px;transform:translateY(24px)}
  .open #card{transform:none}#card img{max-height:15vh;object-fit:cover;object-position:top;margin-bottom:12px}#card h2{font-size:23px}
@@ -81,6 +83,7 @@ header p{color:var(--soft);max-width:44em;margin-top:4px}
     <div><h1>Adib Syed</h1><p>Chemistry teacher, software builder. Scroll to walk through my study, or just touch things.</p></div>
     <div id="tools"><button id="sky">Day</button><button data-go="about">About</button><button data-go="exp" class="big">Experience</button><button data-go="contact">Contact</button></div>
   </header>
+  <picture id="still" aria-hidden="true"><source media="(max-width:760px)" srcset="img/room-phone.webp" width="390" height="844"><img src="img/room.webp" width="1366" height="768" alt="" fetchpriority="high"></picture>
   <canvas id="gl" aria-hidden="true"></canvas>
   <p id="load" role="status">Turning the lights on</p>
   <p id="tip" aria-hidden="true"></p>
@@ -90,8 +93,6 @@ header p{color:var(--soft);max-width:44em;margin-top:4px}
   <nav id="list" aria-label="Projects"></nav>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="room.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),app=$('app'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -122,7 +123,7 @@ $('list').innerHTML=work.map(i=>`<button data-go="${i}" aria-pressed="false">${X
 $('dots').innerHTML=ids.filter(i=>i!=='exp').map(i=>`<button data-go="${i}" aria-label="${X[i].n}"><i></i><span aria-hidden="true">${X[i].n}</span></button>`).join('');
 let sel=null,from=null,day=false,W3=null;
 const track=document.createElement('div');track.id='track';track.setAttribute('aria-hidden','true');track.innerHTML=STOPS.map(()=>'<section></section>').join('');document.body.append(track);
-const topOf=i=>{const e=track.children[i];return i===0?0:i===STOPS.length-1?document.documentElement.scrollHeight-innerHeight:e.offsetTop+(e.offsetHeight-innerHeight)/2};
+let tops=null;const topOf=i=>(tops||(tops=[...track.children].map((e,k)=>k===0?0:k===STOPS.length-1?document.documentElement.scrollHeight-innerHeight:e.offsetTop+(e.offsetHeight-innerHeight)/2)))[i];addEventListener('resize',()=>tops=null);
 // Where the page is between two stops, as a number: 2.3 is just past stop 2
 function place(){const y=scrollY;for(let i=STOPS.length-1;i>=0;i--){const a=topOf(i);if(y>=a-1){const b=i<STOPS.length-1?topOf(i+1):a+1;return i+Math.min(1,(y-a)/(b-a))}}return 0}
 let focusNext=null; // the stop we are gliding to, so cards on the way stay shut
@@ -155,16 +156,24 @@ function sky(v){day=v;document.documentElement.classList.toggle('day',v);$('sky'
 $('sky').onclick=()=>sky(!day);
 
 const Q=Object.fromEntries(new URLSearchParams(location.search));
-function build(files){
+// Do work in short bursts, handing the page back in between so taps and scrolling keep working
+const pause=()=>new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=ok;c.port2.postMessage(0)});
+let burst=0;const breathe=async()=>{if(performance.now()-burst>8){await pause();burst=performance.now()}};
+async function run(g){for(;;){const q=g.next();if(q.done)return q.value;await breathe()}}
+async function build(files){
   const T=THREE,cv=$('gl'),R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
   R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
+  // Ask whether the graphics card has caught up instead of making the page wait for it
+  const gl=R.getContext(),mark2=()=>{if(!gl.fenceSync)return null;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();return f},isDone=f=>{if(!f)return true;const q=gl.clientWaitSync(f,0,0);if(q===gl.TIMEOUT_EXPIRED)return false;gl.deleteSync(f);return true};
+  const settle=async()=>{const f=mark2();if(!f)return pause();await pause();let n=0;while(!isDone(f))await(n++<12?pause():new Promise(ok=>setTimeout(ok,5)))};
   const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,120),V=(x,y,z)=>new T.Vector3(x,y,z),lin=c=>new T.Color(c).convertSRGBToLinear();
-  const K=makeRoom(T,{}),{room,O,props,parts,L}=K;S.add(room);
+  await pause();const K=await run(roomSteps(T)),{room,O,props,parts,L}=K;S.add(room);
   // baked light
   const tx=(im,srgb)=>{const t=new T.Texture(im);t.generateMipmaps=!!srgb;t.minFilter=srgb?T.LinearMipmapLinearFilter:T.LinearFilter;t.magFilter=T.LinearFilter;if(srgb){t.encoding=T.sRGBEncoding;t.anisotropy=8}t.needsUpdate=true;return t};
-  if(files.uv){K.useLight(files.uv);['lA','lB','lC','lD'].forEach((k,i)=>L[k].value=tx(files.light[i]))}else L.amb0.value=.55;
+  if(files.uv){await run(K.useLight(files.uv));for(let i=0;i<4;i++){const t=tx(files.light[i]);t.flipY=false;await pause();R.initTexture(t);await settle();L[['lA','lB','lC','lD'][i]].value=t}}else L.amb0.value=.55;
   [['s1',files.portal],['s2',files.study]].forEach(([k,im])=>{if(im){parts[k].material.emissiveMap=tx(im,true);parts[k].material.needsUpdate=true}});
   if(files.me){K.hang(files.me);if(files.uv)K.lightLate()}
+  await run(K.join());
   document.fonts?.ready.then(()=>K.redraw.forEach(f=>f()));
 
   // ---- window view: night or day, and rain that runs down the glass
@@ -190,13 +199,14 @@ function build(files){
 
   // ---- light mix and reflections of the room itself
   let lampOn=true,lk=1,dk=0,envAge=1,envT=null;const pm=new T.PMREMGenerator(R);
-  function reflect(){const p=V(1.6,2.3,.6);S.position.copy(p).negate();const off=[];room.traverse(o=>{if(o.visible&&o.material&&o.material.transparent){o.visible=false;off.push(o)}}); // see-through things would corrupt the packed reflection format
-    S.background=new T.Color(dk>.5?'#aebccb':'#0c1322').convertSRGBToLinear();S.environment=null;const e=pm.fromScene(S,0,.1,60);S.background=null;S.position.set(0,0,0);off.forEach(o=>o.visible=true);S.environment=e.texture;envT?.dispose();envT=e}
+  const tiny=o=>{if(o.userData.tiny===undefined){const g=o.geometry;g&&!g.boundingSphere&&g.computeBoundingSphere();o.userData.tiny=!g||!!o.userData.layer||g.boundingSphere.radius<.3}return o.userData.tiny}; // too small to show up in a reflection
+  function reflect(){const p=V(1.6,2.3,.6);S.position.copy(p).negate();const off=[];room.traverse(o=>{if(o.visible&&o.material&&(o.material.transparent||tiny(o))){o.visible=false;off.push(o)}}); // see-through things would corrupt the packed reflection format
+    S.background=new T.Color(dk>.5?'#aebccb':'#0c1322').convertSRGBToLinear();const e=pm.fromScene(S,0,.1,60);S.background=null;S.position.set(0,0,0);off.forEach(o=>o.visible=true);S.environment=e.texture;envT?.dispose();envT=e}
   function light(){L.w.value.set(lk*LAMP*(1-dk*.45),(1-dk*.6)*SCREEN,(1-dk)*NIGHT*(1-.25*wetK),dk*DAY*(1-.45*wetK));parts.bulb.emissiveIntensity=2.4*lk+.02;parts.bulb2.emissiveIntensity=1.6*lk+.02;parts.shade.emissiveIntensity=.8*lk+.05;halo.material.opacity=.62*lk*(1-dk*.8);beam.material.opacity=.16*(1-dk);R.toneMappingExposure=1.08-.1*dk;dust.material.opacity=.45*lk*(1-dk)}
   const LAMP=+(Q.a||1.45),SCREEN=+(Q.b||1),NIGHT=+(Q.c||1.75),DAY=+(Q.d||2.3);
 
   // ---- camera
-  let W=1,H=1,wide=true,on=false,last=0,t0=0,hover=null,drag=null,yaw=0,pitch=0,yv=0,pan=0,px=0,py=0,mxp=0,myp=0;
+  let W=1,H=1,wide=true,warm=false,on=false,last=0,t0=0,hover=null,drag=null,yaw=0,pitch=0,yv=0,pan=0,px=0,py=0,mxp=0,myp=0;
   const home={at:V(.95,2.12,-1.5),eye:V(.3,.25,1).normalize(),d:14},C={at:home.at.clone(),eye:home.eye.clone(),d:24,ox:0,oy:0},goal={at:home.at.clone(),eye:home.eye.clone(),d:home.d,ox:0,oy:0};
   function pose(id,o){
     const A=W/H;
@@ -206,7 +216,7 @@ function build(files){
   // Rest at each stop for a while, then glide to the next, pulling back a little on the way
   function aim(){const f=place(),i=Math.min(STOPS.length-1,Math.floor(f)),u=f-i;let t=Math.max(0,Math.min(1,(u-.22)/.56));t=calm?(t<.5?0:1):t*t*(3-2*t);
     pose(STOPS[i],pA);pose(STOPS[Math.min(STOPS.length-1,i+1)],pB);goal.at.copy(pA.at).lerp(pB.at,t);goal.eye.copy(pA.eye).lerp(pB.eye,t).normalize();const m=(a,b)=>a+(b-a)*t;goal.d=m(pA.d,pB.d)+(i>0?Math.sin(Math.PI*t)*Math.min(4,pA.at.distanceTo(pB.at)*.5):0);goal.ox=m(pA.ox,pB.ox);goal.oy=m(pA.oy,pB.oy)}
-  function size(){W=app.clientWidth;H=app.clientHeight;wide=W>760;R.setSize(W,H,false);cam.aspect=W/H;aim();if(!on)step(0)}
+  function size(){W=app.clientWidth;H=app.clientHeight;wide=W>760;R.setSize(W,H,false);cam.aspect=W/H;aim();if(!on&&warm)step(0)}
   let panK=0;const look=V();const ease=(a,b,r,dt)=>a+(b-a)*(1-Math.exp(-r*dt)),tmp=V();
 
   // ---- toys
@@ -275,11 +285,14 @@ function build(files){
   }
   const _c=new T.Color(),tmp2=h=>_c.copy(liqC[h]||(liqC[h]=lin(h))),liqC={},WHITE=new T.Color(1,1,1);
   const DOT={portal:.85,study:.62,acadrix:.62,paper:.72,trading:.6,nari:.62,tools:.0,about:.0,exp:0,off:-.1,contact:.42};
-  function loop(n){if(!on)return;const dt=Math.min(.04,(n-last)/1000||.016);const raw=n-last;last=n;step(dt);
+  let busy=0,half=false;const stir=()=>{busy=performance.now()+3000;if(!on)wake()};['scroll','pointermove','pointerdown','keydown','wheel','touchmove','click'].forEach(k=>addEventListener(k,stir,{passive:true,capture:true}));
+  function loop(n){if(!on)return;if(n>busy){if(tooSlow){on=false;return}if(half=!half){requestAnimationFrame(loop);return}}
+    if(!isDone(fence)){requestAnimationFrame(loop);return}fence=null;
+    const raw=n-last,dt=Math.min(.04,raw/1000||.016);last=n;step(dt);fence=mark2();if(raw>140){if(++drag3>6)tooSlow=true}else drag3=Math.max(0,drag3-1);
     // Slow device: draw fewer pixels rather than drop frames
-    if(raw>30&&raw<250)slow++;else slow=Math.max(0,slow-.5);if(slow>45&&R.getPixelRatio()>.9){R.setPixelRatio(Math.max(.85,R.getPixelRatio()*.75));slow=0;size()}
+    if(raw>30&&n<busy)slow+=raw>90?6:1;else slow=Math.max(0,slow-.5);if(slow>45&&R.getPixelRatio()>.9){R.setPixelRatio(Math.max(.85,R.getPixelRatio()*.75));slow=0;size()}
     requestAnimationFrame(loop)}
-  let slow=0;
+  let slow=0,drag3=0,fence=null,tooSlow=false;
   const wake=()=>{const go=!document.hidden;if(go&&!on){on=true;last=performance.now();requestAnimationFrame(loop)}else if(!go)on=false};document.addEventListener('visibilitychange',wake);
 
   // ---- pointer
@@ -296,19 +309,33 @@ function build(files){
   $('dots').addEventListener('pointerover',e=>{const b=e.target.closest('[data-go]');if(b)hover=b.dataset.go});$('dots').addEventListener('pointerout',()=>hover=null);
 
   W3={leave(){cv.style.touchAction='pan-y'},arrive(id){cv.style.touchAction=id==='about'?'none':'pan-y';if(id==='paper')act.paper()},play:id=>act[id]?.(),sky(){},type(e){if(e.key.length===1)press(e.key.charCodeAt(0)*7%parts.keys.length)}};
-  const fit=new ResizeObserver(size);fit.observe(app);size();C.d=goal.d*1.18;light();paintView(0,false);step(0);reflect();app.classList.remove('wait');onScroll();wake();
+  size();C.at.copy(goal.at);C.eye.copy(goal.eye);C.ox=goal.ox;C.oy=goal.oy;C.d=goal.d;light();paintView(0,false);await pause();
+  {const plain=new T.Scene();plain.background=lin('#0c1322');envT=pm.fromScene(plain);S.environment=envT.texture}
+  await settle();
+  // Show each material to the graphics card on its own before the first real frame
+  {const by=new Map();S.traverse(o=>{if(o.material){o.layers.set(1);(by.get(o.material)||by.set(o.material,[]).get(o.material)).push(o)}});R.setViewport(0,0,16,16);
+    const rt=new T.WebGLRenderTarget(16,16,{encoding:T.RGBEEncoding,type:T.UnsignedByteType,format:T.RGBEFormat});
+    for(const l of by.values()){l.forEach(o=>{o.layers.set(0);o.userData.fc=o.frustumCulled;o.frustumCulled=false});R.render(S,cam);await settle();if(!l[0].material.transparent&&!l.every(tiny)){R.toneMapping=T.NoToneMapping;R.outputEncoding=T.LinearEncoding;R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.toneMapping=T.ACESFilmicToneMapping;R.outputEncoding=T.sRGBEncoding}l.forEach(o=>{o.layers.set(1);o.frustumCulled=o.userData.fc});await settle()}
+    rt.dispose();S.traverse(o=>o.layers.set(0));R.setViewport(0,0,W,H)}
+  warm=true;reflect();await settle();{const a=performance.now();step(0);await settle();if(performance.now()-a>160){tooSlow=true;R.setPixelRatio(Math.min(1,R.getPixelRatio()));await settle();size();await settle()}}
+  app.classList.remove('wait');new ResizeObserver(()=>{tops=null;size()}).observe(app);onScroll();wake();
 }
 
 // ---- load, showing how far along it is
-const want=[['light/lamp.webp',1],['light/screens.webp',1],['light/night.webp',1],['light/day.webp',1],['light/uv.json',0],['img/portal.webp',1],['img/study.webp',1],['img/adib.webp',1]];let done=0;
-const step1=()=>{$('load').textContent=`Turning the lights on, ${Math.round(++done/want.length*100)}%`};
-Promise.all(want.map(([u,im])=>fetch(u).then(r=>{if(!r.ok)throw u;return im?r.blob():r.json()}).then(b=>im?new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(b)}):b).then(v=>(step1(),v)).catch(()=>null))).then(f=>{
+const want=[['light/lamp.webp',2],['light/screens.webp',2],['light/night.webp',2],['light/day.webp',2],['light/uv.json',0],['img/portal.webp',1],['img/study.webp',1],['img/adib.webp',1]],libs=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','room.js'];let done=0;
+const step1=()=>{const q=++done/(want.length+libs.length);$('load').textContent=q<1?`Turning the lights on, ${Math.round(q*100)}%`:'Almost ready'};
+const image=b=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>i.decode?i.decode().then(()=>ok(i),()=>ok(i)):ok(i);i.onerror=no;i.src=URL.createObjectURL(b)});
+// Light maps are unpacked off the main thread where the browser can
+const bitmap=b=>window.createImageBitmap?createImageBitmap(b).catch(()=>image(b)):image(b);
+const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=()=>{step1();ok()};e.onerror=no;document.head.append(e)});
+addEventListener('load',()=>setTimeout(async()=>{
+  const got=Promise.all(want.map(([u,im])=>fetch(u).then(r=>{if(!r.ok)throw u;return im?r.blob():r.json()}).then(b=>im===2?bitmap(b):im?image(b):b).then(v=>(step1(),v)).catch(()=>null)));
   try{
-    if(!window.THREE||!window.makeRoom)throw 'library missing';
-    let uv=null;if(f[4]&&f[0]&&f[1]&&f[2]&&f[3]){const s=atob(f[4].uv),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);uv=new Uint16Array(b.buffer)}
-    build({light:f.slice(0,4),uv,portal:f[5],study:f[6],me:f[7]});
-  }catch(e){console.warn('3D room unavailable',e);$('gl').remove();$('dots').remove();$('sky').remove();app.classList.remove('wait')}
-});
+    for(const u of libs)await script(u);const f=await got;
+        let uv=null;if(f[4]&&f[0]&&f[1]&&f[2]&&f[3]){const s=f[4].uv,b=new Uint8Array(s.length*3/4-(s.endsWith('==')?2:s.endsWith('=')?1:0));for(let i=0,o=0;i<s.length;i+=65536){const c=atob(s.slice(i,i+65536));for(let k=0;k<c.length;k++)b[o++]=c.charCodeAt(k);await breathe()}uv=new Uint16Array(b.buffer)}
+    await build({light:f.slice(0,4),uv,portal:f[5],study:f[6],me:f[7]});
+  }catch(e){console.warn('3D room unavailable',e);$('gl').remove();$('dots').remove();$('sky').remove();app.classList.remove('wait');app.classList.add('flat')}
+}));
 }
 </script>
 </body>
