@@ -17,7 +17,7 @@ h1,h2,p{margin:0}
 a{color:inherit;text-underline-offset:.2em}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--warm);outline-offset:3px}
-#track section{height:120vh;height:120svh}#track section:first-child,#track section:last-child{height:100vh;height:100svh}
+#track section{height:120vh;height:120svh}#track section:first-child{height:230vh;height:230svh}#track section:last-child{height:100vh;height:100svh}
 main{position:fixed;inset:0;overflow:hidden;background:radial-gradient(60% 60% at 50% 52%,var(--bg2),transparent)}
 #gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 #gl{transition:opacity .9s}.wait #gl,.wait #dots{opacity:0;pointer-events:none}
@@ -37,11 +37,17 @@ header p{color:var(--soft);max-width:44em;margin-top:4px}
 #list button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--ink) 14%,transparent)}
 #app:not(.open) header{color:#fff;text-shadow:0 1px 3px rgba(8,13,26,.55),0 0 14px rgba(8,13,26,.5)}#app:not(.open) header p{color:#e6ecf7}
 #list button:first-child{margin-left:auto}#list button:last-child{margin-right:auto}
+/* Outside, before you come in */
+#app.out{background:#070c18}.out #dots,.out #sky,.fin #dots{opacity:0;pointer-events:none;visibility:hidden}
+#veil{position:absolute;inset:0;z-index:2;background:#070c18;opacity:0;pointer-events:none}
+#end{position:absolute;z-index:3;left:50%;bottom:84px;transform:translate(-50%,10px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 18px;width:max-content;max-width:calc(100% - 32px);background:var(--card);border-radius:12px;padding:6px 18px;opacity:0;visibility:hidden;transition:opacity .4s,transform .4s,visibility 0s .4s}
+.fin #end{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.5s,.5s,0s}
+#end button{min-height:44px;font-weight:700;color:var(--warm);text-decoration:underline;text-underline-offset:.22em}#end button:hover{color:var(--ink)}
 /* Over a close-up, the text gets a ground of its own */
 #list,#tools,h1{transition:background .3s}
-.open header p{visibility:hidden}
+.open header p,.fin header p{visibility:hidden}
 .open h1{width:fit-content;background:var(--card);border-radius:10px;padding:8px 14px;margin:-8px 0 0 -8px}
-.open #tools{background:var(--card);border-radius:10px;padding:0 4px}
+.open #tools,.fin #tools{background:var(--card);border-radius:10px;padding:0 4px}
 #list{background:color-mix(in srgb,var(--card) 90%,transparent)}
 @media(min-width:761px){#list{width:max-content;left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 32px);bottom:14px;border-radius:12px;padding:4px}}
 /* A dot on each thing you can open */
@@ -65,6 +71,7 @@ header p{color:var(--soft);max-width:44em;margin-top:4px}
 #card .fact{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}#card .fact dt{color:var(--soft)}#card .fact dd{margin:0}
 #cue{position:absolute;z-index:3;left:50%;bottom:84px;transform:translateX(-50%);color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(8,13,26,.8);pointer-events:none;transition:opacity .4s}.moved #cue{opacity:0}
 #card .tag{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:6px;background:var(--warm);color:var(--card);font-weight:700;font-size:14px}#card .tech{color:var(--soft)}
+@keyframes here{30%{box-shadow:0 0 0 4px var(--warm)}}#card.here{animation:here .7s}
 #card .act{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
 #card .act a,#card .act button{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--warm);text-decoration:underline;text-underline-offset:.22em}
 #card .act a:hover,#card .act button:hover{color:var(--ink)}
@@ -78,17 +85,19 @@ header p{color:var(--soft);max-width:44em;margin-top:4px}
 </style>
 </head>
 <body>
-<main id="app" class="wait">
+<main id="app" class="wait out">
   <header>
-    <div><h1>Adib Syed</h1><p>Chemistry teacher, software builder. Scroll to walk through my study, or just touch things.</p></div>
+    <div><h1>Adib Syed</h1><p>Chemistry teacher, software builder. Scroll through my study, or just touch things.</p></div>
     <div id="tools"><button id="sky">Day</button><button data-go="about">About</button><button data-go="exp" class="big">Experience</button><button data-go="contact">Contact</button></div>
   </header>
-  <picture id="still" aria-hidden="true"><source media="(max-width:760px)" srcset="img/room-phone.webp" width="390" height="844"><img src="img/room.webp" width="1366" height="768" alt="" fetchpriority="high"></picture>
+  <picture id="still" aria-hidden="true"><source media="(max-width:760px)" srcset="img/night-phone.webp" width="390" height="844"><img src="img/night.webp" width="1366" height="768" alt="" fetchpriority="high"></picture>
   <canvas id="gl" aria-hidden="true"></canvas>
   <p id="load" role="status">Turning the lights on</p>
   <p id="tip" aria-hidden="true"></p>
-  <p id="cue" aria-hidden="true">Scroll</p>
+  <p id="cue" aria-hidden="true">Scroll to come in</p>
   <div id="dots"></div>
+  <div id="veil"></div>
+  <div id="end"><span>Thanks for stopping by.</span><button data-go="contact">Say hello</button><button data-go="top">Back to the room</button></div>
   <section id="card" aria-labelledby="ct"></section>
   <nav id="list" aria-label="Projects"></nav>
 </main>
@@ -115,43 +124,48 @@ const X={
   fact:[['Studying','BSc in Computer Science and Engineering, AIUB, 2023 to 2027 (expected)'],['Based in','Dhaka, Bangladesh'],['Languages','Bangla, English, Hindi, basic Arabic']],t2:'I build these projects myself, with AI tools helping to write the code.',hint:'The board works. Drag on it to write.',play:'Wipe the board',at:[-2.1,3.8,-3.5],eye:[.16,.04,1],d:5},
  exp:{n:'Experience',side:1,role:[['Founder, AR Solution','2024 to now','Websites, online stores and software. 15+ client projects delivered.'],['Chemistry teacher, DARK Education','2026 to now','IGCSE and IAL chemistry.'],['Head of project management, Nishonkoch Foundation','2021 to now','Community projects, including the Education For All programme.']],at:[6.0,1.3,-.3],eye:[-.32,.3,1],d:5.6},
  off:{n:'Off the clock',side:1,t:'Football, food and cats.',toys:[['ball','Kick the ball'],['cat','Pet the cat'],['burger','Open the burger']],hint:'Tap the ball again before it lands to keep it up.',at:[1.12,.92,-.7],eye:[.3,.2,1],d:3.9,m:{at:[1.18,.95,-.7],eye:[.12,.2,1],d:6.3}},
- contact:{n:'Contact',side:1,t:'Email is the best way to reach me.',mail:'adib45320@gmail.com',a:['LinkedIn','https://www.linkedin.com/in/adib-syed-5b8009295/'],b:['GitHub','https://github.com/Adib45320'],at:[.64,1.82,-1.4],eye:[.14,.45,1],d:2.7}
+ contact:{n:'Contact',side:1,t:'Email is the best way to reach me.',mail:'adib45320@gmail.com',a:['LinkedIn','https://www.linkedin.com/in/adib-syed-5b8009295/'],b:['GitHub','https://github.com/Adib45320'],at:[.64,1.82,-1.4],eye:[.14,.45,1],d:2.7},
+ // the last stop: no card, just me and the coffee
+ end:{n:'Coffee',side:1,end:1,at:[-2.42,2.2,-.26],eye:[.9,.1,.5],d:2.6,m:{at:[-2.45,2.1,-.26],eye:[.9,.1,.5],d:2.5}}
 };
-const ids=Object.keys(X),STOPS=[null,'about','portal','study','acadrix','paper','trading','nari','tools','exp','off','contact'],work=ids.filter(i=>!X[i].side);
-const TIPS={lamp:'Lamp',flask:'Mix them',chair:'Spin',window:'Rain',mol:'Spin',plant:'Shake',keys:'Type',cat:'Pet',ball:'Kick',burger:'Open it'};
+const ids=Object.keys(X),HOME=1,STOPS=['out',null,'about','portal','study','acadrix','paper','trading','nari','tools','exp','off','contact','end'],work=ids.filter(i=>!X[i].side);
+const TIPS={lamp:'Lamp',flask:'Mix them',chair:'Spin',window:'Rain',phone:'Open',mol:'Spin',plant:'Shake',keys:'Type',cat:'Pet',me:'Take a sip',ball:'Kick',burger:'Open it'};
 $('list').innerHTML=work.map(i=>`<button data-go="${i}" aria-pressed="false">${X[i].n}</button>`).join('');
-$('dots').innerHTML=ids.filter(i=>i!=='exp').map(i=>`<button data-go="${i}" aria-label="${X[i].n}"><i></i><span aria-hidden="true">${X[i].n}</span></button>`).join('');
+$('dots').innerHTML=ids.filter(i=>i!=='exp'&&!X[i].end).map(i=>`<button data-go="${i}" aria-label="${X[i].n}"><i></i><span aria-hidden="true">${X[i].n}</span></button>`).join('');
+const GMAIL='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(X.contact.mail);
 let sel=null,from=null,day=false,W3=null;
 const track=document.createElement('div');track.id='track';track.setAttribute('aria-hidden','true');track.innerHTML=STOPS.map(()=>'<section></section>').join('');document.body.append(track);
 let tops=null;const topOf=i=>(tops||(tops=[...track.children].map((e,k)=>k===0?0:k===STOPS.length-1?document.documentElement.scrollHeight-innerHeight:e.offsetTop+(e.offsetHeight-innerHeight)/2)))[i];addEventListener('resize',()=>tops=null);
 // Where the page is between two stops, as a number: 2.3 is just past stop 2
-function place(){const y=scrollY;for(let i=STOPS.length-1;i>=0;i--){const a=topOf(i);if(y>=a-1){const b=i<STOPS.length-1?topOf(i+1):a+1;return i+Math.min(1,(y-a)/(b-a))}}return 0}
-let focusNext=null; // the stop we are gliding to, so cards on the way stay shut
-function open(id,el){if(id===sel){return}if(el)from=el;focusNext=id;scrollTo({top:topOf(STOPS.indexOf(id)),behavior:calm?'auto':'smooth'})}
-function close(){focusNext='home';scrollTo({top:0,behavior:calm?'auto':'smooth'});from?.focus?.({preventScroll:true})}
-function onScroll(){const f=place(),n=Math.round(f);let id=Math.abs(f-n)<.36?STOPS[n]:null;if(focusNext==='home'&&f<.05)focusNext=null;if(focusNext&&id!==focusNext)id=null;app.classList.toggle('moved',f>.08);if(id!==sel)show(id)}
+function place(){const y=scrollY;for(let i=STOPS.length-1;i>=0;i--){const a=topOf(i);if(y>=a-1){if(i===STOPS.length-1)return i;const b=topOf(i+1);return i+Math.max(0,Math.min(1,(y-a)/(b-a)))}}return 0} // on scaled screens the page can rest a part of a pixel short of a stop
+let focusNext=null; // move the keyboard focus to the card that opens next
+// Anything you press goes straight there. Only scrolling walks through the stops in between
+function jump(k){if(place()<.97&&k>0)W3?.cut();scrollTo({top:Math.ceil(topOf(k)),behavior:'instant'});onScroll()}
+function open(id,el){if(id==='top')return close();if(id===sel){const c=$('card');c.classList.remove('here');void c.offsetWidth;c.classList.add('here');$('ct')?.focus({preventScroll:true});return}if(el)from=el;focusNext=id;jump(STOPS.indexOf(id));focusNext=null}
+function close(){jump(HOME);from?.focus?.({preventScroll:true})}
+function enter(){scrollTo({top:Math.ceil(topOf(HOME)),behavior:calm?'instant':'smooth'})}
+function onScroll(){const f=place(),n=Math.round(f),out=f<.93;let id=Math.abs(f-n)<.36?STOPS[n]:null;if(id==='out')id=null;app.classList.toggle('moved',f>.04);if(out!==app.classList.contains('out')){app.classList.toggle('out',out);if(out&&day)sky(false)}if(id!==sel)show(id)}
 function show(id){
-  sel=id;mark();if(!id){app.classList.remove('open');W3?.leave();return}
+  sel=id;mark();app.classList.toggle('fin',id==='end');if(!id||X[id].end){app.classList.remove('open');W3?.leave();if(id)W3?.arrive(id);return}
   const p=X[id];app.classList.add('open');
   $('card').innerHTML=(p.tag?`<p class="tag">${p.tag}</p>`:'')+(p.me?'<img class="me" src="img/adib.webp" width="470" height="587" alt="Adib Syed in a dark suit and patterned tie">':'')+`<h2 id="ct" tabindex="-1">${p.n}</h2>`+(p.t?`<p>${p.t}</p>`:'')
     +(p.img?`<img src="${p.img[0]}" width="1000" height="${p.img[1]}" alt="${p.img[2]}">`:'')
     +(p.num?`<dl class="num">${p.num.map(q=>`<div><dt>${q[1]}</dt><dd>${q[0]}</dd></div>`).join('')}</dl>`:'')
     +(p.how?`<h3>How it works</h3><ul>${p.how.map(q=>`<li>${q}</li>`).join('')}</ul>`:'')
     +(p.fact?`<dl class="fact">${p.fact.map(q=>`<dt>${q[0]}</dt><dd>${q[1]}</dd>`).join('')}</dl>`:'')+(p.role?p.role.map(q=>`<div class="role"><b>${q[0]}</b><span>${q[1]}</span><p>${q[2]}</p></div>`).join(''):'')
-    +(p.mail?`<div class="act"><a class="mail" href="mailto:${p.mail}">${p.mail}</a><button id="copy">Copy</button></div>`:'')
+    +(p.mail?`<div class="act"><a class="mail" href="${GMAIL}" target="_blank" rel="noopener">Write to me in Gmail</a><a href="mailto:${p.mail}">Use my email app</a></div><div class="act"><span>${p.mail}</span><button id="copy">Copy</button></div>`:'')
     +(p.line?`<ol class="line">${p.line.map(q=>`<li><b>${q[0]}</b>${q[1]}</li>`).join('')}</ol>`:'')
     +(p.sets?p.sets.map(q=>`<h3>${q[0]}</h3><p>${q[1]}</p>`).join(''):'')+(p.t2?`<p>${p.t2}</p>`:'')
     +(p.tech?`<p class="tech">Built with ${p.tech}</p>`:'')+(p.note?`<p class="tech">${p.note}</p>`:'')+(p.hint&&W3?`<p class="tech">${p.hint}</p>`:'')
-    +`<div class="act">${[p.a,p.b].filter(Boolean).map(a=>`<a href="${a[1]}">${a[0]}</a>`).join('')}${p.play&&W3?`<button id="play">${p.play}</button>`:''}${p.toys&&W3?p.toys.map(q=>`<button data-toy="${q[0]}">${q[1]}</button>`).join(''):''}<button id="back">Back to the room</button></div>`;
+    +`<div class="act">${[p.a,p.b].filter(Boolean).map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join('')}${p.play&&W3?`<button id="play">${p.play}</button>`:''}${p.toys&&W3?p.toys.map(q=>`<button data-toy="${q[0]}">${q[1]}</button>`).join(''):''}<button id="back">Back to the room</button></div>`;
   $('card').scrollTop=0;
-  $('back').onclick=close;if($('play'))$('play').onclick=()=>W3.play(id);$('card').querySelectorAll('[data-toy]').forEach(b=>b.onclick=()=>W3.play(b.dataset.toy));if($('copy'))$('copy').onclick=()=>navigator.clipboard.writeText(p.mail).then(()=>$('copy').textContent='Copied',()=>$('copy').textContent='Select it to copy');
-  if(focusNext){focusNext=null;$('ct').focus({preventScroll:true})}W3?.arrive(id);
+  $('back').onclick=close;if($('play'))$('play').onclick=()=>W3.play(id);$('card').querySelectorAll('[data-toy]').forEach(b=>b.onclick=()=>W3.play(b.dataset.toy));if($('copy'))$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(p.mail)}catch{ok=false}$('copy').textContent=ok?'Copied':'Select it to copy'};
+  if(focusNext)$('ct').focus({preventScroll:true});W3?.arrive(id);
 }
 addEventListener('scroll',onScroll,{passive:true});
-['wheel','touchmove'].forEach(k=>addEventListener(k,()=>{if(focusNext){focusNext=null;onScroll()}},{passive:true}));
 function mark(){document.querySelectorAll('#list button').forEach(b=>{const on=b.dataset.go===sel;b.setAttribute('aria-pressed',on);if(on){const r=$('list');r.scrollTo({left:b.offsetLeft-r.clientWidth/2+b.clientWidth/2,behavior:calm?'auto':'smooth'})}})}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go,b)});
-addEventListener('keydown',e=>{if(e.key==='Escape')close();const k=Math.round(place());if(e.key==='ArrowRight'&&k<STOPS.length-1)open(STOPS[k+1]);if(e.key==='ArrowLeft'&&k>0)k===1?close():open(STOPS[k-1]);if(!e.ctrlKey&&!e.metaKey&&!e.altKey)W3?.type(e)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)close();const k=Math.round(place());if(e.key==='ArrowRight'&&k<STOPS.length-1)k?open(STOPS[k+1]):enter();if(e.key==='ArrowLeft'&&k>HOME)k===HOME+1?close():open(STOPS[k-1]);if(!e.ctrlKey&&!e.metaKey&&!e.altKey)W3?.type(e)});
 function sky(v){day=v;document.documentElement.classList.toggle('day',v);$('sky').textContent=v?'Night':'Day';W3?.sky()}
 $('sky').onclick=()=>sky(!day);
 
@@ -167,7 +181,7 @@ async function build(files){
   const gl=R.getContext(),mark2=()=>{if(!gl.fenceSync)return null;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();return f},isDone=f=>{if(!f)return true;const q=gl.clientWaitSync(f,0,0);if(q===gl.TIMEOUT_EXPIRED)return false;gl.deleteSync(f);return true};
   const settle=async()=>{const f=mark2();if(!f)return pause();await pause();let n=0;while(!isDone(f))await(n++<12?pause():new Promise(ok=>setTimeout(ok,5)))};
   const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,120),V=(x,y,z)=>new T.Vector3(x,y,z),lin=c=>new T.Color(c).convertSRGBToLinear();
-  await pause();const K=await run(roomSteps(T)),{room,O,props,parts,L}=K;S.add(room);
+  await pause();const K=await run(roomSteps(T)),{room,O,props,parts,L}=K;S.add(room);const ext=await run(outsideSteps(T));S.add(ext.g);
   // baked light
   const tx=(im,srgb)=>{const t=new T.Texture(im);t.generateMipmaps=!!srgb;t.minFilter=srgb?T.LinearMipmapLinearFilter:T.LinearFilter;t.magFilter=T.LinearFilter;if(srgb){t.encoding=T.sRGBEncoding;t.anisotropy=8}t.needsUpdate=true;return t};
   if(files.uv){await run(K.useLight(files.uv));for(let i=0;i<4;i++){const t=tx(files.light[i]);t.flipY=false;await pause();R.initTexture(t);await settle();L[['lA','lB','lC','lD'][i]].value=t}}else L.amb0.value=.55;
@@ -182,7 +196,7 @@ async function build(files){
   function paintView(k,wet){const g=vg,w=720,h=512,a=g.createLinearGradient(0,0,0,h),mixc=(p,q)=>{const P=parseInt(p.slice(1),16),Q=parseInt(q.slice(1),16),f=s=>Math.round(((P>>s)&255)*(1-k)+((Q>>s)&255)*k);return`rgb(${f(16)},${f(8)},${f(0)})`};
     a.addColorStop(0,mixc('#070d1f','#8fb6d9'));a.addColorStop(.6,mixc('#1a2747','#cfe0ec'));a.addColorStop(1,mixc('#3b3f56','#eef1ef'));g.fillStyle=a;g.fillRect(0,0,w,h);
     if(k<.5&&!wet){g.fillStyle='#fff';for(let i=0;i<90;i++){g.globalAlpha=.15+(i*37%60)/110;g.fillRect(i*97%w,i*53%260,1.4,1.4)}g.globalAlpha=1;const m=g.createRadialGradient(450,150,10,450,150,120);m.addColorStop(0,'rgba(255,244,214,.5)');m.addColorStop(1,'rgba(255,244,214,0)');g.fillStyle=m;g.fillRect(300,0,300,320);g.fillStyle='#fbf3dc';g.beginPath();g.arc(450,150,23,0,7);g.fill();g.fillStyle='rgba(190,180,150,.35)';[[443,144,6],[457,156,4],[452,140,3]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()})}
-    for(let z=0;z<3;z++)towers.forEach(([x,bw,r,q],i)=>{if(q!==z)return;const bh=70+r*130-(z*18),y=h-bh-60+z*22;g.fillStyle=[mixc('#27304d','#a9bccd'),mixc('#19213a','#8fa5ba'),mixc('#0e1428','#768ea6')][z];g.fillRect(x,y,bw,h-y);if(k<.6)for(let a=0;a<bh/11;a++)for(let b=0;b<bw/9-1;b++){const n=(i*31+a*17+b*13)%11;if(n<4){g.fillStyle=['rgba(255,206,130,.85)','rgba(255,226,170,.6)','rgba(180,210,255,.5)','rgba(255,190,110,.4)'][n];g.fillRect(x+4+b*9,y+7+a*11,4,5)}}});
+    for(let z=0;z<3;z++)towers.forEach(([x,bw,r,q],i)=>{if(q!==z)return;const bh=70+r*130-(z*18),y=h-bh-60+z*22;g.fillStyle=[mixc('#27304d','#a9bccd'),mixc('#19213a','#8fa5ba'),mixc('#0e1428','#768ea6')][z];g.fillRect(x,y,bw,h-y);for(let a=0;a<bh/11;a++)for(let b=0;b<bw/9-1;b++){const n=(i*31+a*17+b*13)%11;if(n<7){g.fillStyle=k<.5?'rgba(4,8,18,.6)':'rgba(70,92,115,.35)';g.fillRect(x+4+b*9,y+7+a*11,4,5)}}});
     if(wet){g.fillStyle=k>.5?'rgba(190,205,215,.42)':'rgba(40,52,78,.45)';g.fillRect(0,0,w,h)}vt.needsUpdate=true}
   // drops live on their own pane, just inside the frame
   const rc=document.createElement('canvas');rc.width=512;rc.height=400;const rg=rc.getContext('2d'),rt=new T.CanvasTexture(rc);const pane=new T.Mesh(new T.PlaneGeometry(2.8,2.2),new T.MeshBasicMaterial({map:rt,transparent:true,depthWrite:false}));pane.position.z=.01;parts.win.add(pane);
@@ -192,7 +206,7 @@ async function build(files){
   // ---- small effects
   const puffT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),a=g.createRadialGradient(32,32,0,32,32,32);a.addColorStop(0,'rgba(255,255,255,.55)');a.addColorStop(.5,'rgba(255,255,255,.14)');a.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=a;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
   const sprite=(p,o)=>{const s=new T.Sprite(new T.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:0,...o}));p.add(s);return s};
-  const steam=[0,1,2,3,4].map(i=>{const s=sprite(parts.mug,{});s.userData.o=i/5;return s}),fume=[...Array(9)].map((_,i)=>{const s=sprite(parts.lab,{});s.userData.o=i/9;return s});
+  const steam=[0,1,2,3,4].map(i=>{const s=sprite(parts.me.mug,{});s.userData.o=i/5;return s}),fume=[...Array(9)].map((_,i)=>{const s=sprite(parts.lab,{});s.userData.o=i/9;return s});
   const halo=sprite(parts.head,{color:lin('#ffb060'),blending:T.AdditiveBlending});halo.position.y=-.1;halo.scale.setScalar(1.5);
   const beam=sprite(parts.s1.parent,{color:lin('#5b8fe0'),blending:T.AdditiveBlending});beam.position.set(0,1.03,.12);beam.scale.set(4.4,3,1);
   const dust=new T.Points(new T.BufferGeometry(),new T.PointsMaterial({color:0xffe2b8,size:.014,transparent:true,opacity:.5,depthWrite:false}));{const a=new Float32Array(360);for(let i=0;i<120;i++){a[i*3]=Math.random()*7-3;a[i*3+1]=1.6+Math.random()*2.6;a[i*3+2]=Math.random()*4-3}dust.geometry.setAttribute('position',new T.BufferAttribute(a,3))}room.add(dust);
@@ -200,8 +214,8 @@ async function build(files){
   // ---- light mix and reflections of the room itself
   let lampOn=true,lk=1,dk=0,envAge=1,envT=null;const pm=new T.PMREMGenerator(R);
   const tiny=o=>{if(o.userData.tiny===undefined){const g=o.geometry;g&&!g.boundingSphere&&g.computeBoundingSphere();o.userData.tiny=!g||!!o.userData.layer||g.boundingSphere.radius<.3}return o.userData.tiny}; // too small to show up in a reflection
-  function reflect(){const p=V(1.6,2.3,.6);S.position.copy(p).negate();const off=[];room.traverse(o=>{if(o.visible&&o.material&&(o.material.transparent||tiny(o))){o.visible=false;off.push(o)}}); // see-through things would corrupt the packed reflection format
-    S.background=new T.Color(dk>.5?'#aebccb':'#0c1322').convertSRGBToLinear();const e=pm.fromScene(S,0,.1,60);S.background=null;S.position.set(0,0,0);off.forEach(o=>o.visible=true);S.environment=e.texture;envT?.dispose();envT=e}
+  function reflect(){const p=V(1.6,2.3,.6);S.position.copy(p).negate();const off=[],eg=ext.g.visible;ext.g.visible=false;room.traverse(o=>{if(o.visible&&o.material&&(o.material.transparent||tiny(o))){o.visible=false;off.push(o)}}); // see-through things would corrupt the packed reflection format
+    S.background=new T.Color(dk>.5?'#aebccb':'#0c1322').convertSRGBToLinear();const e=pm.fromScene(S,0,.1,60);S.background=null;S.position.set(0,0,0);off.forEach(o=>o.visible=true);ext.g.visible=eg;S.environment=e.texture;envT?.dispose();envT=e}
   function light(){L.w.value.set(lk*LAMP*(1-dk*.45),(1-dk*.6)*SCREEN,(1-dk)*NIGHT*(1-.25*wetK),dk*DAY*(1-.45*wetK));parts.bulb.emissiveIntensity=2.4*lk+.02;parts.bulb2.emissiveIntensity=1.6*lk+.02;parts.shade.emissiveIntensity=.8*lk+.05;halo.material.opacity=.62*lk*(1-dk*.8);beam.material.opacity=.16*(1-dk);R.toneMappingExposure=1.08-.1*dk;dust.material.opacity=.45*lk*(1-dk)}
   const LAMP=+(Q.a||1.45),SCREEN=+(Q.b||1),NIGHT=+(Q.c||1.75),DAY=+(Q.d||2.3);
 
@@ -210,20 +224,30 @@ async function build(files){
   const home={at:V(.95,2.12,-1.5),eye:V(.3,.25,1).normalize(),d:14},C={at:home.at.clone(),eye:home.eye.clone(),d:24,ox:0,oy:0},goal={at:home.at.clone(),eye:home.eye.clone(),d:home.d,ox:0,oy:0};
   function pose(id,o){
     const A=W/H;
-    if(!id){o.at.copy(home.at);o.eye.copy(home.eye);o.d=home.d*(wide?Math.max(.92,Math.min(1.25,1.78/A)):1.32);if(!wide)o.at.x=0;o.ox=o.oy=0;return o}
-    const p=wide||!X[id].m?X[id]:X[id].m;o.at.set(...p.at);o.eye.set(...p.eye).normalize();o.d=p.d*(wide?1.55:1.75)*Math.max(1,wide?1.35/A:.62/A);o.ox=wide?(Math.min(400,W*.36)+40)/2:0;o.oy=wide?0:H*.235;return o}
+    if(!id||id==='out'){o.at.copy(home.at);o.eye.copy(home.eye);o.d=home.d*(wide?Math.max(.92,Math.min(1.25,1.78/A)):1.32);if(!wide)o.at.x=0;o.ox=o.oy=0;return o}
+    const p=wide||!X[id].m?X[id]:X[id].m;o.at.set(...p.at);o.eye.set(...p.eye).normalize();o.d=p.d*(wide?1.55:1.75)*Math.max(1,wide?1.35/A:.62/A);o.ox=wide&&!p.end?(Math.min(400,W*.36)+40)/2:0;o.oy=wide||p.end?0:H*.235;return o}
   const blank=()=>({at:V(0,0,0),eye:V(0,0,1),d:1,ox:0,oy:0}),pA=blank(),pB=blank();
   // Rest at each stop for a while, then glide to the next, pulling back a little on the way
   function aim(){const f=place(),i=Math.min(STOPS.length-1,Math.floor(f)),u=f-i;let t=Math.max(0,Math.min(1,(u-.22)/.56));t=calm?(t<.5?0:1):t*t*(3-2*t);
-    pose(STOPS[i],pA);pose(STOPS[Math.min(STOPS.length-1,i+1)],pB);goal.at.copy(pA.at).lerp(pB.at,t);goal.eye.copy(pA.eye).lerp(pB.eye,t).normalize();const m=(a,b)=>a+(b-a)*t;goal.d=m(pA.d,pB.d)+(i>0?Math.sin(Math.PI*t)*Math.min(4,pA.at.distanceTo(pB.at)*.5):0);goal.ox=m(pA.ox,pB.ox);goal.oy=m(pA.oy,pB.oy)}
-  function size(){W=app.clientWidth;H=app.clientHeight;wide=W>760;R.setSize(W,H,false);cam.aspect=W/H;aim();if(!on&&warm)step(0)}
+    pose(STOPS[i],pA);pose(STOPS[Math.min(STOPS.length-1,i+1)],pB);goal.at.copy(pA.at).lerp(pB.at,t);goal.eye.copy(pA.eye).lerp(pB.eye,t).normalize();const m=(a,b)=>a+(b-a)*t;goal.d=m(pA.d,pB.d)+(i>HOME?Math.sin(Math.PI*t)*Math.min(4,pA.at.distanceTo(pB.at)*.5):0);goal.ox=m(pA.ox,pB.ox);goal.oy=m(pA.oy,pB.oy)}
+  // Coming in from outside: from across the street, along a curve that ends on the straight line through my window.
+  // inK is how far along we are, eased so a flick of the wheel still glides
+  let inK=place()<1?0:1;const hp=blank(),W0=V(),p0=V(),p1=V(),p2=V(),l0=V(),pos=V(),bez=(o,a,b,c,t)=>o.copy(a).multiplyScalar((1-t)*(1-t)).addScaledVector(b,2*t*(1-t)).addScaledVector(c,t*t);
+  function street(){pose(null,hp);p2.copy(hp.at).addScaledVector(hp.eye,hp.d);W0.copy(hp.at).addScaledVector(hp.eye,hp.d+Math.max(1,14/hp.eye.z-hp.d));ext.g.position.copy(W0);const k=wide?1:1.18;p0.copy(W0).add(tmp.set(wide?30:16,13,112).multiplyScalar(k));p1.copy(W0).addScaledVector(hp.eye,24);l0.copy(W0).add(tmp.set(wide?-3:1,wide?-3:-5,0))}
+  function come(dt){
+    const f=place(),want=f<1?Math.min(1,f/.94):1,near=C.at.distanceTo(hp.at)<.35&&Math.abs(C.d-hp.d)<.6;
+    if(inK<1||(want<1&&near)){const s=calm?1:1-Math.exp(-6*dt);inK+=(want-inK)*s;if(want-inK<.0012&&want===1)inK=1}
+    const inn=inK<1;ext.g.visible=inn;if(!inn){if(cam.far!==120){cam.near=.1;cam.far=120;cam.updateProjectionMatrix()}return false}
+    const t=inK*inK*(3-2*inK)*.5+inK*.5;bez(pos,p0,p1,p2,t);bez(C.at,l0,W0,hp.at,t);C.eye.copy(pos).sub(C.at);C.d=C.eye.length();C.eye.normalize();C.ox=C.oy=0;yaw=pitch=yv=pan=0;
+    cam.near=Math.max(.1,Math.min(2,(pos.distanceTo(W0)-3)*.1));cam.far=420;ext.at(inK,t0,calm);return true}
+  function size(){W=app.clientWidth;H=app.clientHeight;wide=W>760;R.setSize(W,H,false);cam.aspect=W/H;street();aim();if(!on&&warm)step(0)}
   let panK=0;const look=V();const ease=(a,b,r,dt)=>a+(b-a)*(1-Math.exp(-r*dt)),tmp=V();
 
   // ---- toys
   let spinV=0,molV=.35,shake=0,mix=0,mixing=0,shut=0,shutGoal=0,printN=0,printT=9,craneV=0,craneA=0,keyT=[];
   const liq=[['#25c7b0','#ff8a45'],['#7a5be0','#ff8a45'],['#e0507a','#25c7b0'],['#e8b545','#5a86e8']];let brew=0;const cA=lin(liq[0][0]),cB=lin(liq[0][1]);
   const act={
-    lamp(){lampOn=!lampOn},flask(){brew=(brew+1)%liq.length;mixing=2.6},chair(){spinV+=9},window(){rain=!rain},mol(){molV=9},plant(){shake=1},keys(){for(let i=0;i<9;i++)setTimeout(()=>press(Math.random()*parts.keys.length|0),i*70)},
+    lamp(){lampOn=!lampOn},me(){if(sipT>5){sipT=0;nextSip=9}},flask(){brew=(brew+1)%liq.length;mixing=2.6},chair(){spinV+=9},window(){rain=!rain},mol(){molV=9},plant(){shake=1},keys(){for(let i=0;i<9;i++)setTimeout(()=>press(Math.random()*parts.keys.length|0),i*70)},
     paper(){printT=0;printN++},trading(){market()},nari(){shutGoal=shutGoal?0:1;const b=$('play');if(b)b.textContent=shutGoal?'Open the box':'Close the box'},acadrix(){craneV=2.6},about(){const f=parts.boardT.userData;const g=f.c.getContext('2d');g.fillStyle='#22332f';g.fillRect(0,0,1120,640);g.fillStyle='rgba(225,235,228,.05)';for(let i=0;i<9;i++){g.save();g.translate(560,60+i*66);g.rotate(-.04);g.fillRect(-620,-18,1240,30);g.restore()}parts.boardT.needsUpdate=true}
   };
   // cat: watches the pointer, or the ball while it is in the air. ball: keep tapping to keep it up
@@ -246,26 +270,33 @@ async function build(files){
     parts.cat.body.scale.set(1+(calm?0:Math.sin(t0*1.7)*.008+happy*Math.sin(t0*60)*.0025),1,1+(calm?0:Math.sin(t0*1.7)*.01));
     blink-=dt;if(blink<-.16)blink=2+Math.random()*4;const shutE=happy?happy:calm?0:blink<0?1-Math.abs(blink+.08)/.08:0;parts.catEyes.children.forEach(e=>{const u=e.userData;u.lid.rotation.x=-.55+shutE;u.low.rotation.x=1.35-shutE*.92;u.gl.visible=shutE<.4});
     parts.tail.rotation.y=calm?0:Math.sin(t0*.9)*.03+Math.max(0,Math.sin(t0*.37)-.7)*.3*Math.sin(t0*5);
-    const near=C.d<9;if(near!==pets.n){pets.n=near;parts.furs.forEach(f=>f.visible=near||f.userData.layer%3===0)}
+    const near=C.d<9&&inK===1;if(near!==pets.n){pets.n=near;parts.furs.forEach(f=>f.visible=near||f.userData.layer%3===0)}
   }
+  // Coffee: up, a slow sip, and back down. At the last stop he keeps going
+  let sipT=99,nextSip=7;const S3=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+  function sip(dt){
+    const fin=sel==='end';sipT+=dt;nextSip-=dt;if(nextSip<0&&sipT>5.6){sipT=0;nextSip=fin?8.5:13+Math.random()*9}
+    const k=calm?(fin?1:0):S3(0,1.25,sipT)*(1-S3(3.7,5.1,sipT)),tip=calm?(fin?.5:0):S3(1.15,1.8,sipT)*(1-S3(3.1,3.75,sipT));
+    parts.me.pose(k,tip,fin?.22+mxp*.12:mxp*.4,fin?myp*.08:.04+myp*.12,dt||.016,t0,calm)}
   const press=i=>{const k=parts.keys[i];if(k)keyT[i]=1};
   function market(){let v=.55;parts.cand.forEach((g,i)=>{const p=v;v=Math.max(.2,Math.min(1.05,v+(Math.random()-.47)*.34));const up=v>=p;g.userData.y=.1+(v+p)/2*.62;g.userData.h=Math.max(.35,Math.abs(v-p)*3.2);g.b.material=up?TEAL:CORAL})}
   const TEAL=parts.cand.find(g=>g.userData.i===1).b.material,CORAL=parts.cand.find(g=>g.userData.i===2).b.material;
 
   function step(dt){
-    t0+=dt;aim();const sm=calm&&dt?1:1-Math.exp(-5.5*dt);
-    C.at.lerp(goal.at,sm);C.eye.lerp(goal.eye,sm).normalize();C.d+=(goal.d-C.d)*sm;C.ox+=(goal.ox-C.ox)*sm;C.oy+=(goal.oy-C.oy)*sm;
+    t0+=dt;aim();const sm=calm&&dt?1:1-Math.exp(-5.5*dt),coming=come(dt);
+    if(!coming){C.at.lerp(goal.at,sm);C.eye.lerp(goal.eye,sm).normalize();C.d+=(goal.d-C.d)*sm;C.ox+=(goal.ox-C.ox)*sm;C.oy+=(goal.oy-C.oy)*sm}
     if(!drag){yaw=ease(yaw+yv*dt*.5,0,sel?3:.1,dt);yv*=Math.exp(-3*dt);pitch=ease(pitch,0,sel?3:.12,dt)}
-    const lim=sel?.35:1,ry=yaw*lim+(calm?0:px*.07),rx=pitch*lim+(calm?0:py*.04);
+    const lim=coming?.25*Math.max(0,1-inK*1.6):sel?.35:1,ry=yaw*lim+(calm?0:px*.07),rx=pitch*lim+(calm?0:py*.04);
     tmp.copy(C.eye);const a=Math.atan2(tmp.x,tmp.z)+ry,e=Math.max(.02,Math.min(1.35,Math.asin(tmp.y)+rx));
-    panK=ease(panK,sel?0:pan,6,dt);look.copy(C.at);look.x+=panK;cam.position.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(C.d).add(look);cam.position.x=Math.max(-4.3,cam.position.x);cam.lookAt(look);cam.setViewOffset(W,H,C.ox,C.oy,W,H);cam.updateMatrixWorld();
+    panK=ease(panK,sel?0:pan,6,dt);look.copy(C.at);look.x+=panK;cam.position.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(C.d).add(look);if(!coming)cam.position.x=Math.max(-4.3,cam.position.x);cam.lookAt(look);cam.setViewOffset(W,H,C.ox,C.oy,W,H);cam.updateMatrixWorld();
     // light switches ease in and out; reflections catch up once it settles
     const p1=lk,p2=dk,p3=wetK;lk=ease(lk,lampOn?1:0,calm?99:9,dt);dk=ease(dk,day?1:0,calm?99:2.6,dt);wetK=ease(wetK,rain?1:0,calm?99:2,dt);
     const ch=Math.abs(lk-p1)+Math.abs(dk-p2)+Math.abs(wetK-p3);if(ch>.0004||dt===0){light();envAge=0;if(Math.abs(dk-p2)+Math.abs(wetK-p3)>.0004||dt===0)paintView(dk,wetK>.5)}else if(envAge<1){envAge+=dt*4;if(envAge>=1)reflect()}
     if((rain||wetK>.02)&&!calm)rainStep(dt);
     // things
     props.forEach(g=>{const u=g.userData,h=hover===(u.id||u.act)&&hover&&!sel&&u.id?1:0;u.h=ease(u.h||0,h,12,dt);g.position.y=u.y+u.h*.045});
-    parts.top.rotation.y+=spinV*dt;spinV*=Math.exp(-1.1*dt);
+    parts.top.rotation.y+=spinV*dt;spinV*=Math.exp(-1.1*dt);if(Math.abs(spinV)<2.2){const r=parts.top.rotation;r.y=ease(r.y,Math.round(r.y/6.28319)*6.28319,1.6,dt)} // he always turns back to face the room
+    sip(dt);
     parts.mol.rotation.y+=(calm&&molV<1?0:molV)*dt;molV=ease(molV,.35,.9,dt);
     shake*=Math.exp(-1.6*dt);parts.stem.rotation.z=Math.sin(t0*9)*.09*shake+(calm?0:Math.sin(t0*.8)*.008);parts.stem.rotation.x=Math.cos(t0*7.3)*.06*shake;
     mixing=Math.max(0,mixing-dt);cA.lerp(tmp2(liq[brew][0]),1-Math.exp(-2.2*dt));cB.lerp(tmp2(liq[brew][1]),1-Math.exp(-2.2*dt));[[parts.liqA,cA],[parts.liqB,cB]].forEach(([q,c],i)=>{q.color.copy(c);q.emissive.copy(c);q.emissiveIntensity=(i?.32:.35)*(1+mixing*.9)*(1-dk*.4)});
@@ -281,7 +312,7 @@ async function build(files){
     craneA+=craneV*dt;craneV*=Math.exp(-.9*dt);parts.jib.rotation.y=-2.5+craneA+(calm?0:Math.sin(t0*.35)*.5);parts.hook.position.x=.4+(calm?0:Math.sin(t0*.5)*.1);
     pets(dt);
     R.render(S,cam);
-    [...$('dots').children].forEach((b,i)=>{const id=b.dataset.go,p=X[id];tmp.set(p.at[0],p.at[1]+DOT[id],p.at[2]).project(cam);b.style.transform=`translate(${((tmp.x+1)/2*W).toFixed(1)}px,${((1-tmp.y)/2*H).toFixed(1)}px)`;b.classList.toggle('on',hover===id&&!sel)});
+    [...$('dots').children].forEach((b,i)=>{const id=b.dataset.go,p=X[id];if(inK<1)return;tmp.set(p.at[0],p.at[1]+DOT[id],p.at[2]).project(cam);b.style.transform=`translate(${((tmp.x+1)/2*W).toFixed(1)}px,${((1-tmp.y)/2*H).toFixed(1)}px)`;b.classList.toggle('on',hover===id&&!sel)});
   }
   const _c=new T.Color(),tmp2=h=>_c.copy(liqC[h]||(liqC[h]=lin(h))),liqC={},WHITE=new T.Color(1,1,1);
   const DOT={portal:.85,study:.62,acadrix:.62,paper:.72,trading:.6,nari:.62,tools:.0,about:.0,exp:0,off:-.1,contact:.42};
@@ -297,18 +328,19 @@ async function build(files){
 
   // ---- pointer
   const ray=new T.Raycaster(),m2=new T.Vector2(),aimRay=e=>{const b=cv.getBoundingClientRect();m2.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(m2,cam)};
-  const pick=e=>{aimRay(e);const h=ray.intersectObject(room,true).find(q=>q.object.isMesh&&q.object!==parts.view&&q.object.visible);let o=h&&h.object;while(o&&!o.userData.id&&!o.userData.act&&o!==room)o=o.parent;return o&&o!==room?o.userData:null};
+  const pick=e=>{if(inK<1)return null;aimRay(e);const h=ray.intersectObject(room,true).find(q=>q.object.isMesh&&q.object!==parts.view&&q.object.visible);let o=h&&h.object;if(o===parts.phone&&sel==='contact')return{act:'phone',v:(1-h.uv.y)*404};while(o&&!o.userData.id&&!o.userData.act&&o!==room)o=o.parent;return o&&o!==room?o.userData:null};
   let pen=null;const chalkAt=e=>{aimRay(e);const h=ray.intersectObject(parts.board)[0];return h?[h.uv.x*1120,(1-h.uv.y)*640]:null};
   function draw(e){const q=chalkAt(e);if(!q){pen=null;return}const g=parts.boardT.userData.c.getContext('2d');g.lineCap='round';g.lineWidth=7;g.strokeStyle='rgba(240,244,236,.85)';const p=pen||q;g.beginPath();g.moveTo(...p);g.lineTo(q[0]+.1,q[1]);g.stroke();g.fillStyle='rgba(34,51,47,.5)';const d=Math.hypot(q[0]-p[0],q[1]-p[1]);for(let i=0;i<d*.7+2;i++){const k=Math.random();g.fillRect(p[0]+(q[0]-p[0])*k+(Math.random()-.5)*7,p[1]+(q[1]-p[1])*k+(Math.random()-.5)*7,1.6,1.6)}pen=q;parts.boardT.needsUpdate=true}
-  const tip=(u,e)=>{const t=$('tip'),s=u&&u.act&&TIPS[u.act]&&e.pointerType==='mouse'&&(!sel||sel==='off');if(noteT>0)return;t.classList.toggle('on',!!s);if(s){t.textContent=u.act==='lamp'?(lampOn?'Lamp off':'Lamp on'):u.act==='window'?(rain?'Stop the rain':'Make it rain'):TIPS[u.act];t.style.transform=`translate(${Math.min(e.clientX+14,W-150)}px,${e.clientY+14}px)`}};
+  Object.assign(act,{phone(u){const i=[164,232,300].findIndex(y=>u.v>y-6&&u.v<y+62);if(i>=0)window.open([GMAIL,X.contact.a[1],X.contact.b[1]][i],'_blank','noopener')}});
+  const tip=(u,e)=>{const t=$('tip'),s=u&&u.act&&TIPS[u.act]&&e.pointerType==='mouse'&&(!sel||sel==='off'||sel==='end'||u.act==='phone');if(noteT>0)return;t.classList.toggle('on',!!s);if(s){t.textContent=u.act==='lamp'?(lampOn?'Lamp off':'Lamp on'):u.act==='window'?(rain?'Stop the rain':'Make it rain'):TIPS[u.act];t.style.transform=`translate(${Math.min(e.clientX+14,W-150)}px,${e.clientY+14}px)`}};
   cv.addEventListener('pointerdown',e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);if(sel==='about'&&chalkAt(e)){pen=null;drag={pen:1};draw(e);return}drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()};cv.classList.add('held');$('tip').classList.remove('on')});
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=-(e.clientX/W-.5)*2;py=(e.clientY/H-.5)*2}mxp=(e.clientX/W-.35)*2;myp=(e.clientY/H-.5)*2});
   cv.addEventListener('pointermove',e=>{if(drag?.pen){draw(e);return}if(!drag){const u=pick(e);hover=u?(u.id||u.act):null;cv.classList.toggle('hot',!!u&&(!sel||u.id===sel||!!u.act));cv.classList.toggle('pen',sel==='about'&&u?.id==='about');tip(u,e);return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;if(sel==='about'&&e.pointerType==='touch'){scrollBy(0,-dy);return}yaw=Math.max(-.42,Math.min(.5,yaw-dx*.003));pitch=Math.max(-.2,Math.min(.35,pitch+dy*.003));if(!sel)pan=Math.max(wide?-1.6:-2.6,Math.min(wide?1.3:5.2,pan-dx*(wide?.006:.017)));yv=-dx*.12});
-  const drop=e=>{if(!drag)return;if(drag.pen){drag=pen=null;return}const still=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<8&&performance.now()-drag.t<500;drag=null;cv.classList.remove('held');if(e.type!=='pointerup'||!still)return;const u=pick(e);if(u?.act)act[u.act]();else if(u?.id&&u.id===sel){if(sel!=='about')act[sel]?.()}else if(u?.id)open(u.id,document.querySelector(`#dots [data-go=${u.id}]`))};
+  const drop=e=>{if(!drag)return;if(drag.pen){drag=pen=null;return}const still=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<8&&performance.now()-drag.t<500;drag=null;cv.classList.remove('held');if(e.type!=='pointerup'||!still)return;if(inK<1){enter();return}const u=pick(e);if(u?.act)act[u.act](u);else if(u?.id&&u.id===sel){if(sel!=='about')act[sel]?.()}else if(u?.id)open(u.id,document.querySelector(`#dots [data-go=${u.id}]`))};
   cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);cv.addEventListener('pointerleave',()=>{hover=null;$('tip').classList.remove('on')});
   $('dots').addEventListener('pointerover',e=>{const b=e.target.closest('[data-go]');if(b)hover=b.dataset.go});$('dots').addEventListener('pointerout',()=>hover=null);
 
-  W3={leave(){cv.style.touchAction='pan-y'},arrive(id){cv.style.touchAction=id==='about'?'none':'pan-y';if(id==='paper')act.paper()},play:id=>act[id]?.(),sky(){},type(e){if(e.key.length===1)press(e.key.charCodeAt(0)*7%parts.keys.length)}};
+  W3={cut(){inK=1;C.at.copy(hp.at);C.eye.copy(hp.eye);C.d=hp.d;if(!calm)$('veil').animate([{opacity:1},{opacity:0}],{duration:550,easing:'ease-out'})},leave(){cv.style.touchAction='pan-y'},arrive(id){cv.style.touchAction=id==='about'?'none':'pan-y';if(id==='paper')act.paper();if(id==='end'){sipT=calm?99:-.5;nextSip=8}},play:id=>act[id]?.(),sky(){},type(e){if(e.key.length===1)press(e.key.charCodeAt(0)*7%parts.keys.length)}};
   size();C.at.copy(goal.at);C.eye.copy(goal.eye);C.ox=goal.ox;C.oy=goal.oy;C.d=goal.d;light();paintView(0,false);await pause();
   {const plain=new T.Scene();plain.background=lin('#0c1322');envT=pm.fromScene(plain);S.environment=envT.texture}
   await settle();
@@ -322,7 +354,7 @@ async function build(files){
 }
 
 // ---- load, showing how far along it is
-const want=[['light/lamp.webp',2],['light/screens.webp',2],['light/night.webp',2],['light/day.webp',2],['light/uv.json',0],['img/portal.webp',1],['img/study.webp',1],['img/adib.webp',1]],libs=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','room.js'];let done=0;
+const want=[['light/lamp.webp',2],['light/screens.webp',2],['light/night.webp',2],['light/day.webp',2],['light/uv.json',0],['img/portal.webp',1],['img/study.webp',1],['img/adib.webp',1]],libs=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','me.js','outside.js','room.js'];let done=0;
 const step1=()=>{const q=++done/(want.length+libs.length);$('load').textContent=q<1?`Turning the lights on, ${Math.round(q*100)}%`:'Almost ready'};
 const image=b=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>i.decode?i.decode().then(()=>ok(i),()=>ok(i)):ok(i);i.onerror=no;i.src=URL.createObjectURL(b)});
 // Light maps are unpacked off the main thread where the browser can
@@ -334,7 +366,7 @@ addEventListener('load',()=>setTimeout(async()=>{
     for(const u of libs)await script(u);const f=await got;
         let uv=null;if(f[4]&&f[0]&&f[1]&&f[2]&&f[3]){const s=f[4].uv,b=new Uint8Array(s.length*3/4-(s.endsWith('==')?2:s.endsWith('=')?1:0));for(let i=0,o=0;i<s.length;i+=65536){const c=atob(s.slice(i,i+65536));for(let k=0;k<c.length;k++)b[o++]=c.charCodeAt(k);await breathe()}uv=new Uint16Array(b.buffer)}
     await build({light:f.slice(0,4),uv,portal:f[5],study:f[6],me:f[7]});
-  }catch(e){console.warn('3D room unavailable',e);$('gl').remove();$('dots').remove();$('sky').remove();app.classList.remove('wait');app.classList.add('flat')}
+  }catch(e){console.warn('3D room unavailable',e);$('gl').remove();$('dots').remove();const pic=()=>{const r=place()>.6;$('still').querySelector('img').src=r?'img/room.webp':'img/night.webp';$('still').querySelector('source').srcset=r?'img/room-phone.webp':'img/night-phone.webp'};addEventListener('scroll',pic,{passive:true});pic();$('sky').remove();app.classList.remove('wait');app.classList.add('flat')}
 }));
 }
 </script>

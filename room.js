@@ -165,7 +165,7 @@ function* roomSteps(T){
   yield;
   const ph=thing('contact',.62,Y,-1.5,.12);box(ph,.2,.03,.17,m.walnut,0,.015,0,.01);const pb=Gp(ph,0,.03,.02,[-.32,0,0]);box(pb,.25,.52,.024,m.black,0,.26,0,.012);
   yield;
-  screen(pb,.232,.5,paint(188,404,(g,w,h)=>{g.fillStyle='#0f1730';g.fillRect(0,0,w,h);const a=g.createLinearGradient(0,0,0,h);a.addColorStop(0,'#28427f');a.addColorStop(1,'#101a38');g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='700 46px Figtree,sans-serif';g.textAlign='center';g.fillText('3:29',w/2,92);[[200,'LinkedIn'],[268,'GitHub']].forEach(([y,t])=>{g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.moveTo(26,y);g.arcTo(w-14,y,w-14,y+54,14);g.arcTo(w-14,y+54,14,y+54,14);g.arcTo(14,y+54,14,y,14);g.arcTo(14,y,w-14,y,14);g.fill();g.fillStyle='#fff';g.font='600 21px Figtree,sans-serif';g.fillText(t,w/2,y+34)})}),0,.26,.0125,'B','#33508a');
+  parts.phone=screen(pb,.232,.5,paint(188,404,(g,w,h)=>{g.fillStyle='#0f1730';g.fillRect(0,0,w,h);const a=g.createLinearGradient(0,0,0,h);a.addColorStop(0,'#28427f');a.addColorStop(1,'#101a38');g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='700 46px Figtree,sans-serif';g.textAlign='center';g.fillText('3:29',w/2,92);[[164,'Email'],[232,'LinkedIn'],[300,'GitHub']].forEach(([y,t])=>{g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.moveTo(26,y);g.arcTo(w-14,y,w-14,y+54,14);g.arcTo(w-14,y+54,14,y+54,14);g.arcTo(14,y+54,14,y,14);g.arcTo(14,y,w-14,y,14);g.fill();g.fillStyle='#fff';g.font='600 21px Figtree,sans-serif';g.fillText(t,w/2,y+34)})}),0,.26,.0125,'B','#33508a');
   yield;
   // lamp: two thin arms and an enamel shade with a real bulb inside
   yield;
@@ -476,6 +476,8 @@ function* roomSteps(T){
   function* spotLight(){room.updateMatrixWorld(true);yield;const bb=new T.Box3(),tri={floor:[],desk:[]},v=V();for(const o of baked){const p=o.geometry.attributes.position,u=o.geometry.attributes.luv;if(!u)continue;o.geometry.boundingBox||o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);if(Math.abs(bb.max.y)>.003&&!(bb.max.y>Y-.004&&bb.max.y<Y+.004))continue;yield;for(let i=0;i<p.count;i+=3){const q=[0,1,2].map(k=>v.fromBufferAttribute(p,i+k).applyMatrix4(o.matrixWorld).toArray()),y=(q[0][1]+q[1][1]+q[2][1])/3,w=Math.abs(y)<.002?'floor':Math.abs(y-Y)<.003?'desk':0;if(w&&Math.abs(q[0][1]-q[1][1])+Math.abs(q[0][1]-q[2][1])<.002)tri[w].push([q,[0,1,2].map(k=>[u.getX(i+k),u.getY(i+k)])])}}yield;
     spots.forEach(s=>{for(const[q,u]of tri[s.ref]){const d=(q[1][0]-q[0][0])*(q[2][2]-q[0][2])-(q[2][0]-q[0][0])*(q[1][2]-q[0][2]);if(Math.abs(d)<1e-7)continue;const x=s.x-q[0][0],z=s.z-q[0][2],a=(x*(q[2][2]-q[0][2])-(q[2][0]-q[0][0])*z)/d,b=((q[1][0]-q[0][0])*z-x*(q[1][2]-q[0][2]))/d;if(a>=0&&b>=0&&a+b<=1){const U=k=>(u[0][k]+(u[1][k]-u[0][k])*a+(u[2][k]-u[0][k])*b)/65535;s.pl.value.set(U(0),U(1));s.ok=1;break}}})}
 
+  yield;
+  parts.me=yield* makeMe(T,{V,lin,ell,cone,sm,ss,blob,free,spot,Gp,put,ball,tube,lathe,cyl,top,ground:parts.ballSh});
   // Static meshes in a fixed order: the baker and the page must agree on it
   const baked=[];room.traverse(o=>{if(o.isMesh&&!o.userData.nb)baked.push(o)});
   // Things hung up after the light was baked borrow the light of the wall behind them
