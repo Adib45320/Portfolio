@@ -19,6 +19,6 @@ Then open http://localhost:8000. There is no build step.
 - `outside.js`: the building at night, and the light in the one window
 - `me.js`: me in the chair, and how the arm, head and mug move
 - `light/`: light baked in Blender in four layers (lamp, screens, night, day), mixed live so the lamp and daylight can switch
-- `img/`: screenshots, photo, and the still pictures shown while the page loads (`night*`) or when 3D is not available
+- `img/`: screenshots, booklet covers, photo, and the still pictures shown while the page loads (`night*`) or when 3D is not available
 
 Built with Three.js r128. Made by Adib Syed with help from AI tools.

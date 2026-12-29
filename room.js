@@ -478,6 +478,15 @@ function* roomSteps(T){
 
   yield;
   parts.me=yield* makeMe(T,{V,lin,ell,cone,sm,ss,blob,free,spot,Gp,put,ball,tube,lathe,cyl,top,furs,ground:parts.ballSh});
+  // ---- the chapterwise booklets, on a small stand
+  yield;
+  {const bk=thing('books',4.2,0,-.15,.04),s=spot(4.15,.5,'floor'),D=[.2,.5,.85],wood=free('#7a5030',s,D,{roughness:.62}),page=free('#e9e4d8',s,D,{roughness:.9}),cover=parts.covers=free('#16203a',s,D,{roughness:.42}),N={nb:1};
+    [-1,1].forEach(k=>box(bk,.055,1.46,.075,wood,k*.76,.73,-.14,.012,{nb:1,r:[-.16,0,0]}));box(bk,1.5,.05,.05,wood,0,.08,-.03,.01,N);box(bk,1.5,.055,.05,wood,0,1.4,-.245,.01,N);
+    const w=.44,h=w*467/330,A=[1024,951];
+    [0,1].forEach(r=>{const y=r?.12:.79,z=r?.1:-.1,t=Gp(bk,0,y,z,[-.16,0,0]);box(t,1.6,.035,.17,wood,0,0,.02,.008,N);box(t,1.6,.06,.022,wood,0,.025,.105,.007,N);box(t,1.5,.04,.03,wood,0,h*.8,-.07,.008,N);
+      for(let c=0;c<3;c++){const b=Gp(t,(c-1)*.505,.02+h/2,.03,[-.02,0,(c-1)*-.006]);box(b,w-.012,h-.012,.05,page,0,0,-.004,.004,N);box(b,w,h,.008,cover,0,0,-.033,.003,N);
+        const g=new T.PlaneGeometry(w,h),u=g.attributes.uv,X0=c*347/A[0],Y0=1-r*484/A[1];for(let i=0;i<4;i++)u.setXY(i,X0+u.getX(i)*330/A[0],Y0-(1-u.getY(i))*467/A[1]);put(b,g,cover,0,0,.0225,N)}});
+    const f=new T.Mesh(parts.ballSh.geometry,parts.ballSh.material.clone());f.userData.nb=1;f.raycast=()=>{};f.rotation.x=-Math.PI/2;f.position.set(0,.006,0);f.scale.set(2.1,.75,1);f.material.opacity=.8;bk.add(f)}
   // Static meshes in a fixed order: the baker and the page must agree on it
   const baked=[];room.traverse(o=>{if(o.isMesh&&!o.userData.nb)baked.push(o)});
   // Things hung up after the light was baked borrow the light of the wall behind them
