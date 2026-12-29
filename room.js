@@ -2,7 +2,7 @@
 // (desk lamp, screens, night sky, day sky) were baked in Blender; the page mixes them, so lamps still switch.
 // Built in small steps (each yield is a place to pause) so the page never freezes while it works.
 function makeRoom(T){const g=roomSteps(T);let r;do r=g.next();while(!r.done);return r.value}
-function* roomSteps(T){
+function* roomSteps(T,ready=[]){
   const V=(x,y,z)=>new T.Vector3(x,y,z),lin=c=>new T.Color(c).convertSRGBToLinear();
   const room=new T.Group(),O={},props=[],parts={};
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -360,7 +360,17 @@ function* roomSteps(T){
   yield;
   // f(x,y,z) is the distance, look(x,y,z,n) gives [colour, fur length]
   yield;
+  // Working these out takes seconds on a phone, so the finished shapes are kept in light/shapes.bin (see README). Each is stored
+  // with a mark made from the code that shaped it: if that code has changed since, the shape is worked out again here
+  const shapes=parts.shapes=[];let made=0;
   function* blob(f,lo,hi,s,look){
+    const mark=[...(f+look+[lo,hi,s]).replace(/\r/g,'')].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261),k=ready[made++];let g;
+    if(k&&k.mark===mark){g=new T.BufferGeometry();const n=k.tri.length,P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3),F=new Float32Array(n);
+      for(let i=0;i<n;i++){const v=k.tri[i];for(let j=0;j<3;j++){P[i*3+j]=k.min[j]+k.pos[v*3+j]*k.size[j]/16383;N[i*3+j]=k.nor[v*3+j]/511;C[i*3+j]=k.col[v*4+j]/1023}F[i]=k.col[v*4+3]/1023;if(i%6000===5999)yield}
+      [['position',P,3],['normal',N,3],['color',C,3],['fl',F,1]].forEach(([q,a,w])=>g.setAttribute(q,new T.BufferAttribute(a,w)))}
+    else g=yield* shape(f,lo,hi,s,look);
+    shapes.push({mark,g});return g}
+  function* shape(f,lo,hi,s,look){
     const N=[0,1,2].map(i=>Math.ceil((hi[i]-lo[i])/s)+1),[nx,ny,nz]=N,at=(i,j,k)=>i+nx*(j+ny*k),F=new Float32Array(nx*ny*nz),I=new Int32Array(nx*ny*nz).fill(-1),P=[];
     for(let k=0;k<nz;k++,yield)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)F[at(i,j,k)]=f(lo[0]+i*s,lo[1]+j*s,lo[2]+k*s);
     for(let k=0;k<nz-1;k++,yield)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){let n=0,x=0,y=0,z=0;const v=(a,b,c)=>F[at(i+a,j+b,k+c)],e=(a,b)=>{const p=v(...a),q=v(...b);if((p<0)!==(q<0)){const t=p/(p-q);x+=a[0]+(b[0]-a[0])*t;y+=a[1]+(b[1]-a[1])*t;z+=a[2]+(b[2]-a[2])*t;n++}};
