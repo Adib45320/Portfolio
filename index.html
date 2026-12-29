@@ -126,7 +126,7 @@ const X={
  off:{n:'Off the clock',side:1,t:'Football, food and cats.',toys:[['ball','Kick the ball'],['cat','Pet the cat'],['burger','Open the burger']],hint:'Tap the ball again before it lands to keep it up.',at:[1.12,.92,-.7],eye:[.3,.2,1],d:3.9,m:{at:[1.18,.95,-.7],eye:[.12,.2,1],d:6.3}},
  contact:{n:'Contact',side:1,t:'Email is the best way to reach me.',mail:'adib45320@gmail.com',a:['LinkedIn','https://www.linkedin.com/in/adib-syed-5b8009295/'],b:['GitHub','https://github.com/Adib45320'],at:[.64,1.82,-1.4],eye:[.14,.45,1],d:2.7},
  // the last stop: no card, just me and the coffee
- end:{n:'Coffee',side:1,end:1,at:[-2.42,2.2,-.26],eye:[.9,.1,.5],d:2.6,m:{at:[-2.45,2.1,-.26],eye:[.9,.1,.5],d:2.5}}
+ end:{n:'Coffee',side:1,end:1,at:[-2.42,2.2,-.26],eye:[.9,.1,.5],d:2.6,m:{at:[-2.45,2.42,-.26],eye:[.9,.1,.5],d:2.8}}
 };
 const ids=Object.keys(X),HOME=1,STOPS=['out',null,'about','portal','study','acadrix','paper','trading','nari','tools','exp','off','contact','end'],work=ids.filter(i=>!X[i].side);
 const TIPS={lamp:'Lamp',flask:'Mix them',chair:'Spin',window:'Rain',phone:'Open',mol:'Spin',plant:'Shake',keys:'Type',cat:'Pet',me:'Take a sip',ball:'Kick',burger:'Open it'};
@@ -237,7 +237,8 @@ async function build(files){
   function come(dt){
     const f=place(),want=f<1?Math.min(1,f/.94):1,near=C.at.distanceTo(hp.at)<.35&&Math.abs(C.d-hp.d)<.6;
     if(inK<1||(want<1&&near)){const s=calm?1:1-Math.exp(-6*dt);inK+=(want-inK)*s;if(want-inK<.0012&&want===1)inK=1}
-    const inn=inK<1;ext.g.visible=inn;if(!inn){if(cam.far!==120){cam.near=.1;cam.far=120;cam.updateProjectionMatrix()}return false}
+    const inn=inK<1;ext.g.visible=inn;parts.me.g.visible=inK>.6; // not in view through the window until then
+    if(!inn){if(cam.far!==120){cam.near=.1;cam.far=120;cam.updateProjectionMatrix()}return false}
     const t=inK*inK*(3-2*inK)*.5+inK*.5;bez(pos,p0,p1,p2,t);bez(C.at,l0,W0,hp.at,t);C.eye.copy(pos).sub(C.at);C.d=C.eye.length();C.eye.normalize();C.ox=C.oy=0;yaw=pitch=yv=pan=0;
     cam.near=Math.max(.1,Math.min(2,(pos.distanceTo(W0)-3)*.1));cam.far=420;ext.at(inK,t0,calm);return true}
   function size(){W=app.clientWidth;H=app.clientHeight;wide=W>760;R.setSize(W,H,false);cam.aspect=W/H;street();aim();if(!on&&warm)step(0)}

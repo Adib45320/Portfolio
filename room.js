@@ -477,7 +477,7 @@ function* roomSteps(T){
     spots.forEach(s=>{for(const[q,u]of tri[s.ref]){const d=(q[1][0]-q[0][0])*(q[2][2]-q[0][2])-(q[2][0]-q[0][0])*(q[1][2]-q[0][2]);if(Math.abs(d)<1e-7)continue;const x=s.x-q[0][0],z=s.z-q[0][2],a=(x*(q[2][2]-q[0][2])-(q[2][0]-q[0][0])*z)/d,b=((q[1][0]-q[0][0])*z-x*(q[1][2]-q[0][2]))/d;if(a>=0&&b>=0&&a+b<=1){const U=k=>(u[0][k]+(u[1][k]-u[0][k])*a+(u[2][k]-u[0][k])*b)/65535;s.pl.value.set(U(0),U(1));s.ok=1;break}}})}
 
   yield;
-  parts.me=yield* makeMe(T,{V,lin,ell,cone,sm,ss,blob,free,spot,Gp,put,ball,tube,lathe,cyl,top,ground:parts.ballSh});
+  parts.me=yield* makeMe(T,{V,lin,ell,cone,sm,ss,blob,free,spot,Gp,put,ball,tube,lathe,cyl,top,furs,ground:parts.ballSh});
   // Static meshes in a fixed order: the baker and the page must agree on it
   const baked=[];room.traverse(o=>{if(o.isMesh&&!o.userData.nb)baked.push(o)});
   // Things hung up after the light was baked borrow the light of the wall behind them
